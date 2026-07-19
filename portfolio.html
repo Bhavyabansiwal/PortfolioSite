@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>BHAVYA-OS · AI/ML Engineer Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BHAVYA-OS — interactive retro portfolio of Bhavya Bansiwal, AI/ML Engineer with published research in EEG-based emotion recognition (92% accuracy)." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥</text></svg>" />
+    <style>
+        /* ===== ROOT ===== */
+        :root {
+            --face: #c0c0c0;
+            --face-dark: #808080;
+            --face-darker: #404040;
+            --face-light: #ffffff;
+            --face-lightest: #dfdfdf;
+            --titlebar-a: #000080;
+            --titlebar-b: #1084d0;
+            --titlebar-inactive-a: #7f7f7f;
+            --titlebar-inactive-b: #a4a4a4;
+            --desktop: #008080;
+            --accent: #000080;
+            --link: #0000ee;
+            --text: #000000;
+            --taskbar-height: 34px;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: Tahoma, 'MS Sans Serif', Verdana, sans-serif;
+            font-size: 13px;
+            color: var(--text);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .mono {
+            font-family: 'VT323', 'Courier New', monospace;
+        }
+
+        /* ===== 3D BEVELS ===== */
+        .raised {
+            background: var(--face);
+            border-top: 2px solid var(--face-lightest);
+            border-left: 2px solid var(--face-lightest);
+            border-right: 2px solid var(--face-darker);
+            border-bottom: 2px solid var(--face-darker);
+        }
+        .sunken {
+            background: var(--face);
+            border-top: 2px solid var(--face-darker);
+            border-left: 2px solid var(--face-darker);
+            border-right: 2px solid var(--face-lightest);
+            border-bottom: 2px solid var(--face-lightest);
+        }
+        .btn95 {
+            font-family: inherit;
+            font-size: 12px;
+            background: var(--face);
+            border-top: 2px solid var(--face-lightest);
+            border-left: 2px solid var(--face-lightest);
+            border-right: 2px solid var(--face-darker);
+            border-bottom: 2px solid var(--face-darker);
+            padding: 4px 12px;
+            cursor: pointer;
+            touch-action: manipulation;
+            border-radius: 1px;
+        }
+        .btn95:active {
+            border-top: 2px solid var(--face-darker);
+            border-left: 2px solid var(--face-darker);
+            border-right: 2px solid var(--face-lightest);
+            border-bottom: 2px solid var(--face-lightest);
+            padding: 5px 11px 3px 13px;
+        }
+        .btn95:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border-top-color: #4a4adf;
+            border-left-color: #4a4adf;
+            border-right-color: #000040;
+            border-bottom-color: #000040;
+        }
+        .btn-primary:active {
+            border-top-color: #000040;
+            border-left-color: #000040;
+            border-right-color: #4a4adf;
+            border-bottom-color: #4a4adf;
+        }
+
+        /* ===== LOGIN SCREEN ===== */
+        #loginScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: linear-gradient(180deg, #3a6ea5, #274b73);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        #loginScreen.hidden {
+            display: none;
+        }
+        .login-box {
+            width: 340px;
+            padding: 26px 30px 22px;
+            text-align: center;
+        }
+        .login-logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 0 #16324f;
+            letter-spacing: 1px;
+        }
+        .login-sub {
+            color: #dce8f5;
+            margin-top: 4px;
+            font-size: 13px;
+        }
+        .login-panel {
+            margin-top: 22px;
+            background: var(--face);
+            padding: 20px;
+            border-top: 2px solid var(--face-lightest);
+            border-left: 2px solid var(--face-lightest);
+            border-right: 2px solid var(--face-darker);
+            border-bottom: 2px solid var(--face-darker);
+            text-align: left;
+            border-radius: 2px;
+        }
+        .login-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+        .login-row label {
+            width: 70px;
+            font-size: 12px;
+            text-align: right;
+        }
+        .login-row input {
+            flex: 1;
+            padding: 4px 6px;
+            font-family: inherit;
+            font-size: 13px;
+            border-top: 2px solid var(--face-darker);
+            border-left: 2px solid var(--face-darker);
+            border-right: 2px solid var(--face-lightest);
+            border-bottom: 2px solid var(--face-lightest);
+            background: #fff;
+            border-radius: 1px;
+        }
+        .login-row input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 0;
+        }
+        .login-hint {
+            font-size: 11px;
+            color: #333;
+            margin: 4px 0 14px 78px;
+        }
+        .login-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        #loadingBar {
+            margin-top: 16px;
+            width: 100%;
+            height: 16px;
+            background: #fff;
+            border-top: 2px solid var(--face-darker);
+            border-left: 2px solid var(--face-darker);
+            border-right: 2px solid var(--face-lightest);
+            border-bottom: 2px solid var(--face-lightest);
+            display: none;
+            overflow: hidden;
+            position: relative;
+            border-radius: 1px;
+        }
+        #loadingBarFill {
+            height: 100%;
+            width: 0%;
+            background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 12px);
+            transition: width 0.3s ease;
+        }
+        #loadingLabel {
+            font-size: 11px;
+            color: #e5eefb;
+            margin-top: 6px;
+            display: none;
+        }
+
+        /* ===== DESKTOP ===== */
+        #desktop {
+            position: fixed;
+            inset: 0;
+            background: var(--desktop);
+            display: none;
+        }
+        #desktop.active {
+            display: block;
+        }
+
+        #iconGrid {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 84px);
+            grid-auto-rows: 88px;
+            gap: 2px;
+        }
+        .icon {
+            width: 80px;
+            height: 84px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 6px;
+            cursor: pointer;
+            border: 1px dotted transparent;
+            text-align: center;
+            border-radius: 2px;
+            touch-action: manipulation;
+        }
+        .icon:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -2px;
+            border-color: #fff;
+        }
+        .icon:active,
+        .icon.selected {
+            border: 1px dotted #fff;
+            background: rgba(0, 0, 128, 0.35);
+        }
+        .icon .glyph {
+            font-size: 34px;
+            line-height: 1;
+            filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.5));
+        }
+        .icon .lbl {
+            color: #fff;
+            font-size: 11px;
+            margin-top: 5px;
+            line-height: 1.15;
+            text-shadow: 1px 1px 1px #000;
+            padding: 1px 3px;
+            border-radius: 2px;
+        }
+        .icon.selected .lbl {
+            background: var(--accent);
+        }
+
+        /* ===== WINDOWS ===== */
+        .win {
+            position: absolute;
+            min-width: 260px;
+            background: var(--face);
+            border-top: 2px solid var(--face-lightest);
+            border-left: 2px solid var(--face-lightest);
+            border-right: 2px solid var(--face-darker);
+            border-bottom: 2px solid var(--face-darker);
+            box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            will-change: transform, left, top, width, height;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .win.hidden {
+            display: none;
+        }
+        .win-titlebar {
+            background: linear-gradient(90deg, var(--titlebar-a), var(--titlebar-b));
+            color: #fff;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 3px 4px 3px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: default;
+            flex-shrink: 0;
+            min-height: 26px;
+            touch-action: none;
+        }
+        .win.inactive .win-titlebar {
+            background: linear-gradient(90deg, var(--titlebar-inactive-a), var(--titlebar-inactive-b));
+        }
+        .win-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .win-controls {
+            display: flex;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .win-controls button {
+            width: 18px;
+            height: 16px;
+            font-size: 11px;
+            line-height: 1;
+            background: var(--face);
+            border-top: 1px solid var(--face-lightest);
+            border-left: 1px solid var(--face-lightest);
+            border-right: 1px solid var(--face-darker);
+            border-bottom: 1px solid var(--face-darker);
+            cursor: pointer;
+            padding: 0;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            border-radius: 1px;
+        }
+        .win-controls button:active {
+            border-top: 1px solid var(--face-darker);
+            border-left: 1px solid var(--face-darker);
+            border-right: 1px solid var(--face-lightest);
+            border-bottom: 1px solid var(--face-lightest);
+        }
+        .win-controls button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -1px;
+        }
+        .win-body {
+            background: #fff;
+            padding: 12px;
+            overflow-y: auto;
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 0;
+        }
+        .win-menubar {
+            background: var(--face);
+            padding: 2px 6px;
+            font-size: 12px;
+            display: flex;
+            gap: 14px;
+            border-bottom: 1px solid var(--face-darker);
+            flex-shrink: 0;
+        }
+        .win-statusbar {
+            background: var(--face);
+            font-size: 11px;
+            padding: 2px 6px;
+            border-top: 1px solid var(--face-lightest);
+            flex-shrink: 0;
+        }
+        /* Resize handle */
+        .win-resize {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 14px;
+            height: 14px;
+            cursor: nw-resize;
+            background: transparent;
+            z-index: 10;
+            touch-action: none;
+        }
+        .win-resize::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 10px;
+            height: 10px;
+            border-right: 2px solid var(--face-darker);
+            border-bottom: 2px solid var(--face-darker);
+        }
+
+        /* ===== TASKBAR ===== */
+        #taskbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: var(--taskbar-height);
+            background: var(--face);
+            border-top: 2px solid var(--face-lightest);
+            display: flex;
+            align-items: center;
+            padding: 2px 4px;
+            gap: 4px;
+            z-index: 400;
+        }
+        #startBtn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 3px 10px;
+            touch-action: manipulation;
+            white-space: nowrap;
+        }
+        #taskbarSep {
+            width: 2px;
+            align-self: stretch;
+            margin: 2px 2px;
+            border-left: 1px solid var(--face-darker);
+            border-right: 1px solid var(--face-lightest);
+            flex-shrink: 0;
+        }
+        #quickLaunch {
+            display: flex;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .qbtn {
+            width: 26px;
+            height: 26px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+        #taskbarItems {
+            flex: 1;
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            height: 26px;
+            min-width: 0;
+            padding: 0 2px;
+        }
+        #taskbarItems::-webkit-scrollbar {
+            height: 3px;
+        }
+        #taskbarItems::-webkit-scrollbar-thumb {
+            background: var(--face-darker);
+        }
+        .taskitem {
+            font-size: 12px;
+            padding: 3px 10px;
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            border-radius: 1px;
+            flex-shrink: 0;
+            touch-action: manipulation;
+            background: var(--face);
+            border-top: 2px solid var(--face-lightest);
+            border-left: 2px solid var(--face-lightest);
+            border-right: 2px solid var(--face-darker);
+            border-bottom: 2px solid var(--face-darker);
+        }
+        .taskitem.active {
+            border-top: 2px solid var(--face-darker);
+            border-left: 2px solid var(--face-darker);
+            border-right: 2px solid var(--face-lightest);
+            border-bottom: 2px solid var(--face-lightest);
+            background: var(--face-lightest);
+        }
+        .taskitem:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -1px;
+        }
+        #clock {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-top: 1px solid var(--face-darker);
+            border-left: 1px solid var(--face-darker);
+            border-right: 1px solid var(--face-lightest);
+            border-bottom: 1px solid var(--face-lightest);
+            background: var(--face);
+            white-space: nowrap;
+            flex-shrink: 0;
+            border-radius: 1px;
+        }
+
+        /* ===== START MENU ===== */
+        #startMenu {
+            position: fixed;
+            left: 2px;
+            bottom: calc(var(--taskbar-height) + 2px);
+            width: 230px;
+            z-index: 450;
+            display: none;
+            flex-direction: row;
+            border-top: 2px solid var(--face-lightest);
+            border-left: 2px solid var(--face-lightest);
+            border-right: 2px solid var(--face-darker);
+            border-bottom: 2px solid var(--face-darker);
+            background: var(--face);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        #startMenu.open {
+            display: flex;
+        }
+        .sm-band {
+            width: 26px;
+            background: linear-gradient(180deg, #000080, #1084d0);
+            color: #fff;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 15px;
+            letter-spacing: 2px;
+            padding: 8px 0;
+            flex-shrink: 0;
+        }
+        .sm-items {
+            flex: 1;
+            background: var(--face);
+            padding: 3px;
+            overflow-y: auto;
+            max-height: 380px;
+        }
+        .sm-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 2px;
+            touch-action: manipulation;
+        }
+        .sm-item:hover,
+        .sm-item:focus-visible {
+            background: var(--accent);
+            color: #fff;
+            outline: none;
+        }
+        .sm-item .g {
+            font-size: 17px;
+            width: 22px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .sm-sep {
+            height: 1px;
+            background: var(--face-darker);
+            border-bottom: 1px solid var(--face-lightest);
+            margin: 4px 2px;
+        }
+
+        /* ===== SHUTDOWN SCREEN ===== */
+        #shutdownScreen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000;
+            color: #fff;
+            z-index: 600;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-family: 'VT323', monospace;
+        }
+        #shutdownScreen.active {
+            display: flex;
+        }
+        #shutdownMsg {
+            font-size: 26px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        #btnRestart {
+            display: none;
+            margin-top: 20px;
+        }
+        #btnRestart.visible {
+            display: inline-block;
+        }
+
+        /* ===== CONTEXT MENU ===== */
+        #desktopContext {
+            display: none;
+            position: fixed;
+            z-index: 500;
+            background: var(--face);
+            border-top: 2px solid var(--face-lightest);
+            border-left: 2px solid var(--face-lightest);
+            border-right: 2px solid var(--face-darker);
+            border-bottom: 2px solid var(--face-darker);
+            padding: 2px 0;
+            min-width: 160px;
+            box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+            border-radius: 2px;
+        }
+        #desktopContext.open {
+            display: block;
+        }
+        .ctx-item {
+            padding: 4px 24px 4px 18px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            touch-action: manipulation;
+        }
+        .ctx-item:hover,
+        .ctx-item:focus-visible {
+            background: var(--accent);
+            color: #fff;
+            outline: none;
+        }
+        .ctx-sep {
+            height: 1px;
+            background: var(--face-darker);
+            border-bottom: 1px solid var(--face-lightest);
+            margin: 2px 4px;
+        }
+
+        /* ===== MISC CONTENT ===== */
+        .term {
+            background: #000;
+            color: #33ff33;
+            font-family: 'VT323', monospace;
+            font-size: 19px;
+            padding: 12px;
+            height: 100%;
+            white-space: pre-wrap;
+            line-height: 1.35;
+            overflow-y: auto;
+            min-height: 200px;
+        }
+        .cursor-blink {
+            animation: blink 1s steps(1) infinite;
+        }
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+            gap: 10px;
+        }
+        .proj-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            padding: 8px 4px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            touch-action: manipulation;
+        }
+        .proj-icon:hover,
+        .proj-icon:focus-visible {
+            border: 1px dashed var(--accent);
+            background: #eef;
+            outline: none;
+        }
+        .proj-icon .g {
+            font-size: 32px;
+        }
+        .proj-icon .l {
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--face);
+            border: 1px solid var(--face-darker);
+            padding: 2px 6px;
+            margin: 2px 3px 2px 0;
+            font-size: 11px;
+            border-radius: 2px;
+        }
+        .section-h {
+            font-weight: bold;
+            background: var(--accent);
+            color: #fff;
+            padding: 3px 6px;
+            margin: 10px 0 6px;
+            font-size: 12px;
+            border-radius: 2px;
+        }
+        .kv {
+            display: flex;
+            padding: 3px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        .kv .k {
+            width: 150px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .strike {
+            text-decoration: line-through;
+            color: #888;
+        }
+        a {
+            color: var(--link);
+        }
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+        }
+
+        /* ===== RESUME ===== */
+        #resumeDoc {
+            background: #fff;
+        }
+        #resumeDoc h2 {
+            text-align: center;
+            margin: 0 0 2px;
+            font-size: 20px;
+        }
+        #resumeDoc .contact {
+            text-align: center;
+            font-size: 12px;
+            color: #444;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 12px;
+        }
+        #resumeDoc .contact a {
+            color: var(--link);
+        }
+        #resumeDoc h3 {
+            background: #dfe6f0;
+            border-left: 4px solid var(--accent);
+            padding: 3px 6px;
+            font-size: 13px;
+            margin: 14px 0 6px;
+            border-radius: 0 2px 2px 0;
+        }
+        #resumeDoc ul {
+            margin: 4px 0 0 20px;
+            padding: 0;
+        }
+        #resumeDoc li {
+            margin-bottom: 3px;
+            font-size: 12.5px;
+        }
+        #resumeDoc .summary {
+            font-size: 12.5px;
+            line-height: 1.6;
+            margin: 6px 0 12px;
+        }
+        #resumeDoc .print-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== CLASSIC RESUME VIEW ===== */
+        #resumeClassic {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 700;
+            background: #fff;
+            padding: 30px 40px;
+            overflow-y: auto;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+        }
+        #resumeClassic.open {
+            display: block;
+        }
+        #resumeClassic .close-classic {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            z-index: 10;
+        }
+        #resumeClassic h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 2px;
+            font-weight: bold;
+        }
+        #resumeClassic .subhead {
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 16px;
+        }
+        #resumeClassic h2 {
+            border-bottom: 2px solid #222;
+            padding-bottom: 4px;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        #resumeClassic ul {
+            margin: 4px 0 0 20px;
+        }
+        #resumeClassic li {
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        #resumeClassic .summary {
+            font-size: 14px;
+            margin: 8px 0 12px;
+        }
+        #resumeClassic .meta {
+            font-size: 13px;
+            color: #333;
+        }
+
+        /* ===== ABOUT DIALOG ===== */
+        .about-content {
+            text-align: center;
+            padding: 8px 0;
+        }
+        .about-content .big-icon {
+            font-size: 48px;
+            margin-bottom: 6px;
+        }
+        .about-content .ver {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .about-content .copy {
+            font-size: 11px;
+            color: #555;
+            margin-top: 4px;
+        }
+        .about-content .sys {
+            font-size: 11px;
+            color: #333;
+            margin-top: 8px;
+            background: var(--face-lightest);
+            padding: 6px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            text-align: left;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #resumeDoc,
+            #resumeDoc * {
+                visibility: visible;
+            }
+            #resumeDoc {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+            #resumeDoc .print-toolbar {
+                display: none !important;
+            }
+        }
+        @media (max-width: 640px) {
+            .win {
+                min-width: 88vw !important;
+                max-width: 92vw;
+            }
+            #iconGrid {
+                grid-template-columns: repeat(auto-fill, 76px);
+            }
+            .login-box {
+                width: 92%;
+                padding: 16px;
+            }
+            .login-row {
+                flex-wrap: wrap;
+            }
+            .login-row label {
+                width: 100%;
+                text-align: left;
+            }
+            .login-hint {
+                margin-left: 0;
+            }
+            .sm-band {
+                width: 20px;
+                font-size: 12px;
+            }
+            #startMenu {
+                width: 190px;
+            }
+            .taskitem {
+                max-width: 100px;
+                font-size: 11px;
+                padding: 2px 6px;
+            }
+            #clock {
+                font-size: 10px;
+                padding: 2px 6px;
+            }
+            .win-body {
+                padding: 8px;
+                font-size: 12px;
+            }
+            #resumeClassic {
+                padding: 16px;
+            }
+            #resumeClassic h1 {
+                font-size: 22px;
+            }
+        }
+        @media (max-width: 400px) {
+            #taskbarItems {
+                max-width: 60px;
+            }
+            .taskitem {
+                max-width: 60px;
+                font-size: 10px;
+                padding: 2px 4px;
+            }
+            #startBtn {
+                font-size: 11px;
+                padding: 2px 6px;
+            }
+            #quickLaunch .qbtn {
+                width: 22px;
+                height: 22px;
+                font-size: 12px;
+            }
+            .login-box {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ LOGIN SCREEN ============ -->
+    <div id="loginScreen" role="main" aria-label="Login screen">
+        <div class="login-box">
+            <div class="login-logo">🖥 BHAVYA-OS</div>
+            <div class="login-sub">Career Edition — build 2026.07</div>
+            <div class="login-panel">
+                <div class="login-row">
+                    <label for="userField">User:</label>
+                    <input type="text" id="userField" value="bhavya_bansiwal" readonly aria-readonly="true" />
+                </div>
+                <div class="login-row">
+                    <label for="pwField">Password:</label>
+                    <input type="password" id="pwField" value="hireme2026" aria-label="Password" />
+                </div>
+                <div class="login-hint">Guest access — any password works. Just click Log In.</div>
+                <div class="login-actions">
+                    <button class="btn95" id="btnLogin" aria-label="Log in">Log In</button>
+                    <button class="btn95" id="btnCancel" aria-label="Clear password">Cancel</button>
+                </div>
+                <div id="loadingBar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div id="loadingBarFill"></div>
+                </div>
+                <div id="loadingLabel">Loading personal drivers...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ DESKTOP ============ -->
+    <div id="desktop" role="application" aria-label="Desktop">
+        <div id="iconGrid" role="grid" aria-label="Desktop icons"></div>
+
+        <div id="taskbar" role="toolbar" aria-label="Taskbar">
+            <button class="btn95" id="startBtn" aria-haspopup="true" aria-expanded="false">🪟 Start</button>
+            <div id="taskbarSep" aria-hidden="true"></div>
+            <div id="quickLaunch">
+                <button class="btn95 qbtn" id="quickResume" title="Resume.pdf" aria-label="Open Resume">📄</button>
+                <button class="btn95 qbtn" id="quickJourney" title="My_Journey.exe" aria-label="Open Journey">💻</button>
+                <button class="btn95 qbtn" id="quickAbout" title="About BHAVYA-OS" aria-label="About">ℹ️</button>
+            </div>
+            <div id="taskbarSep" aria-hidden="true"></div>
+            <div id="taskbarItems" role="tablist" aria-label="Open windows"></div>
+            <div id="clock" aria-live="polite" aria-label="Clock">--:--</div>
+        </div>
+
+        <div id="startMenu" role="menu" aria-label="Start menu">
+            <div class="sm-band">BHAVYA-OS</div>
+            <div class="sm-items">
+                <div class="sm-item" data-open="journey" role="menuitem" tabindex="0"><span class="g">💻</span> My_Journey.exe</div>
+                <div class="sm-item" data-open="projects" role="menuitem" tabindex="0"><span class="g">📁</span> Projects</div>
+                <div class="sm-item" data-open="skills" role="menuitem" tabindex="0"><span class="g">⚙️</span> Skills.sys</div>
+                <div class="sm-item" data-open="contact" role="menuitem" tabindex="0"><span class="g">✉️</span> Contact.exe</div>
+                <div class="sm-sep" aria-hidden="true"></div>
+                <div class="sm-item" data-open="achievements" role="menuitem" tabindex="0"><span class="g">📝</span> Achievements.log</div>
+                <div class="sm-item" data-open="resume" role="menuitem" tabindex="0"><span class="g">📄</span> Resume.pdf</div>
+                <div class="sm-item" data-open="bin" role="menuitem" tabindex="0"><span class="g">🗑️</span> Recycle Bin</div>
+                <div class="sm-sep" aria-hidden="true"></div>
+                <div class="sm-item" data-open="about" role="menuitem" tabindex="0"><span class="g">ℹ️</span> About BHAVYA-OS</div>
+                <div class="sm-sep" aria-hidden="true"></div>
+                <div class="sm-item" id="shutDownItem" role="menuitem" tabindex="0"><span class="g">⏻</span> Shut Down...</div>
+            </div>
+        </div>
+
+        <!-- Desktop context menu -->
+        <div id="desktopContext" role="menu" aria-label="Desktop context menu">
+            <div class="ctx-item" data-action="arrange" role="menuitem" tabindex="0">🔄 Arrange Icons</div>
+            <div class="ctx-item" data-action="refresh" role="menuitem" tabindex="0">🔄 Refresh</div>
+            <div class="ctx-sep" aria-hidden="true"></div>
+            <div class="ctx-item" data-action="classic" role="menuitem" tabindex="0">📄 Classic Resume View</div>
+            <div class="ctx-sep" aria-hidden="true"></div>
+            <div class="ctx-item" data-action="about" role="menuitem" tabindex="0">ℹ️ About</div>
+        </div>
+    </div>
+
+    <!-- ============ CLASSIC RESUME VIEW ============ -->
+    <div id="resumeClassic" role="document" aria-label="Classic resume view">
+        <button class="btn95 close-classic" id="closeClassicResume" aria-label="Close classic resume view">✕ Close</button>
+        <h1>BHAVYA BANSIWAL</h1>
+        <div class="subhead">
+            India · bansiwalbhavya9990@gmail.com ·
+            <a href="https://www.linkedin.com/in/bhavya-bansiwal-94ab63252?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/Bhavyabansiwal" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <div class="summary">
+            <strong>AI/ML Engineer</strong> with hands-on experience in deep learning, biomedical signal processing, and end-to-end model development. Designed subject-independent EEG-based emotion recognition systems using hybrid CNN–BiLSTM architectures with attention mechanisms — achieving <strong>92% subject independent classification accuracy</strong> on the GAMEMO dataset, published in <strong>Biomedical Signal Processing and Control (BSPC)</strong>, Elsevier Q1, IF 5. Skilled in Python, TensorFlow, Keras, Scikit-learn, signal processing, and full-stack web development using Angular.
+        </div>
+
+        <h2>Technical Skills</h2>
+        <ul>
+            <li><strong>Languages:</strong> Python, JavaScript, SQL, C++, HTML5, CSS3, Java (Basic)</li>
+            <li><strong>ML &amp; DL:</strong> TensorFlow, Keras, Scikit-learn, CNN, Bi-LSTM, Attention, KerasTuner</li>
+            <li><strong>Data &amp; Signal Processing:</strong> NumPy, Pandas, Matplotlib, EEG/EDA Processing, Feature Extraction, StandardScaler</li>
+            <li><strong>Web:</strong> Angular, HTML, CSS, JavaScript, Bootstrap, Responsive Design</li>
+            <li><strong>Tools:</strong> Git, GitHub, Jupyter, VS Code, MATLAB, Postman, Figma, Canva</li>
+        </ul>
+
+        <h2>Education</h2>
+        <p><strong>Banasthali Vidyapith, Rajasthan, India</strong><br />
+        B.Tech, Computer Science &amp; Engineering · CGPA 6.65/10 · Graduated 2026<br />
+        Coursework: Machine Learning, DSA, DBMS, Software Engineering, Web Development, AI</p>
+
+        <h2>Research Publication</h2>
+        <p><strong>EEG-Based Emotion Recognition using Hybrid Deep Learning Architectures</strong><br />
+        Published — Biomedical Signal Processing and Control (BSPC), Elsevier Q1, Impact Factor 5</p>
+        <ul>
+            <li>Designed a subject-independent emotion recognition framework using EEG signals</li>
+            <li>Built a hybrid CNN + Bi-LSTM + Attention architecture; tuned via KerasTuner</li>
+            <li>Achieved <strong>92% subject-independent classification accuracy</strong> on the GAMEMO dataset</li>
+        </ul>
+
+        <h2>Experience</h2>
+        <p><strong>Centre for Railway Information Systems (CRIS)</strong> — Software Developer Intern<br />June 2025 – November 2025</p>
+        <ul>
+            <li>Modernized modules within the Freight Business Development (FBD) Portal</li>
+            <li>Redeveloped the Gati Shakti Cargo Terminal web app (HTML, CSS, JS, Bootstrap)</li>
+            <li>Contributed to an AI-powered support chatbot using Rasa and LLaMA</li>
+            <li>Built responsive UI across desktop and mobile; collaborated with senior developers</li>
+        </ul>
+
+        <h2>Projects</h2>
+        <ul>
+            <li><strong>EEG Emotion Recognition</strong> — Python, TensorFlow, Keras, CNN, Bi-LSTM, Attention (92% accuracy, published)</li>
+            <li><strong>Freight Business Development Portal Modernization</strong> — HTML, CSS, JS, Bootstrap</li>
+            <li><strong>Personal Digital Design Portfolio</strong> — Angular, responsive components — <a href="https://bhavya-portfolio-f8b561.netlify.app/" target="_blank" rel="noopener">view site</a></li>
+        </ul>
+
+        <h2>Certifications &amp; Interests</h2>
+        <p>Certification Portfolio: <a href="https://bhavyabansiwal.github.io/certificationsite/" target="_blank" rel="noopener">bhavyabansiwal.github.io/certificationsite</a><br />
+        Interests: Machine Learning, Deep Learning, Biomedical AI, Computer Vision, Research Engineering, Software Engineering</p>
+
+        <p style="text-align:center;margin-top:24px;font-size:12px;color:#888;">
+            — Download as PDF via your browser's Print (Ctrl+P) —
+        </p>
+    </div>
+
+    <!-- ============ SHUTDOWN SCREEN ============ -->
+    <div id="shutdownScreen" role="alert" aria-label="Shutting down">
+        <div id="shutdownMsg">Please wait while BHAVYA-OS shuts down...</div>
+        <button class="btn95" id="btnRestart" aria-label="Restart BHAVYA-OS">🔁 Restart BHAVYA-OS</button>
+    </div>
+
+    <!-- ============ WINDOW TEMPLATES ============ -->
+    <template id="tpl-journey">
+        <div class="term" id="journeyTerm" role="log" aria-label="Journey terminal"></div>
+    </template>
+
+    <template id="tpl-projects">
+        <div class="proj-grid" role="list" aria-label="Projects">
+            <div class="proj-icon" data-project="eeg" role="listitem" tabindex="0"><div class="g">🧠</div><div class="l">EEG_Emotion_<br />Recognition.proj</div></div>
+            <div class="proj-icon" data-project="freight" role="listitem" tabindex="0"><div class="g">🚆</div><div class="l">Freight_Portal.proj</div></div>
+            <div class="proj-icon" data-project="chatbot" role="listitem" tabindex="0"><div class="g">🤖</div><div class="l">AI_Chatbot.proj</div></div>
+            <div class="proj-icon" data-project="portfolio" role="listitem" tabindex="0"><div class="g">🎨</div><div class="l">Personal_<br />Portfolio.proj</div></div>
+        </div>
+    </template>
+
+    <template id="tpl-skills">
+        <div style="font-size:12px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:12px;background:#f0f0f0;padding:8px 10px;border-radius:4px;">
+                <div><b>OS:</b> BHAVYA-OS 2026.07</div>
+                <div><b>User:</b> bhavya_bansiwal</div>
+                <div><b>Memory:</b> 16 GB DDR4</div>
+                <div><b>Processor:</b> Intel® Core™ i7</div>
+                <div><b>Architecture:</b> x64</div>
+                <div><b>Status:</b> <span style="color:#0a0;">● Ready to hire</span></div>
+            </div>
+            <div class="section-h">▸ LANGUAGES</div>
+            <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">C++</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Java (Basic)</span>
+            <div class="section-h">▸ MACHINE LEARNING &amp; DEEP LEARNING</div>
+            <span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">Scikit-learn</span><span class="tag">CNN</span><span class="tag">Bi-LSTM</span><span class="tag">Attention</span><span class="tag">KerasTuner</span>
+            <div class="section-h">▸ DATA &amp; SIGNAL PROCESSING</div>
+            <span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">EEG</span><span class="tag">EDA</span><span class="tag">Feature Extr.</span><span class="tag">StandardScaler</span>
+            <div class="section-h">▸ WEB &amp; SOFTWARE</div>
+            <span class="tag">Angular</span><span class="tag">Bootstrap</span><span class="tag">Responsive</span><span class="tag">REST APIs</span>
+            <div class="section-h">▸ TOOLS</div>
+            <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter</span><span class="tag">VS Code</span><span class="tag">MATLAB</span><span class="tag">Postman</span><span class="tag">Figma</span><span class="tag">Canva</span>
+        </div>
+    </template>
+
+    <template id="tpl-achievements">
+        <div style="font-family:'VT323',monospace;font-size:18px;line-height:1.5;">
+            # achievements.log — last modified 2026<br /><br />
+            [✔] Research paper accepted — Biomedical Signal Processing and Control (BSPC), Elsevier Q1, IF 5<br />
+            [✔] <strong>92%</strong> subject-independent classification accuracy on GAMEMO dataset using hybrid CNN–BiLSTM + Attention<br />
+            [✔] Completed Software Developer Internship — Centre for Railway Information Systems (CRIS)<br />
+            [✔] Shipped end-to-end AI and software projects spanning biomedical AI + responsive web<br />
+            [ ] Currently seeking full-time AI/ML opportunities — <span class="cursor-blink">let's connect!</span>
+        </div>
+    </template>
+
+    <template id="tpl-contact">
+        <div class="win-menubar" style="margin:-12px -12px 10px;">File &nbsp; Edit &nbsp; Insert &nbsp; Format</div>
+        <div class="kv"><div class="k">To:</div><div>bansiwalbhavya9990@gmail.com</div></div>
+        <div class="kv"><div class="k">Subject:</div><div>Let's talk — I found your OS</div></div>
+        <div style="margin-top:14px;">Choose a channel:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <a class="btn95" style="text-decoration:none;" href="mailto:bansiwalbhavya9990@gmail.com">✉ Email</a>
+            <a class="btn95" style="text-decoration:none;" href="https://www.linkedin.com/in/bhavya-bansiwal-94ab63252?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener">🔗 LinkedIn</a>
+            <a class="btn95" style="text-decoration:none;" href="https://github.com/Bhavyabansiwal" target="_blank" rel="noopener">💻 GitHub</a>
+            <a class="btn95" style="text-decoration:none;" href="https://bhavya-portfolio-f8b561.netlify.app/" target="_blank" rel="noopener">🎨 Portfolio</a>
+            <a class="btn95" style="text-decoration:none;" href="https://bhavyabansiwal.github.io/certificationsite/" target="_blank" rel="noopener">🏅 Certifications</a>
+        </div>
+    </template>
+
+    <template id="tpl-bin">
+        <div style="margin-bottom:8px;">2 item(s) — these were deleted from the resume, but the lessons stayed.</div>
+        <div class="proj-grid">
+            <div class="proj-icon" data-bin="template" role="listitem" tabindex="0"><div class="g">📄</div><div class="l">Boring_Resume_<br />Template.doc</div></div>
+            <div class="proj-icon" data-bin="failed" role="listitem" tabindex="0"><div class="g">💥</div><div class="l">Failed_Projects_I_<br />Learned_From.txt</div></div>
+            <div class="proj-icon" data-bin="comicsans" role="listitem" tabindex="0"><div class="g">🌐</div><div class="l">Portfolio_v1_<br />2022.html</div></div>
+        </div>
+    </template>
+
+    <template id="tpl-resume">
+        <div id="resumeDoc">
+            <div class="print-toolbar">
+                <button class="btn95" id="btnPrintResume" aria-label="Print or save as PDF">🖨 Print / Save as PDF</button>
+                <button class="btn95 btn-primary" id="btnClassicResume" aria-label="View classic resume">📄 Classic View</button>
+            </div>
+            <h2>BHAVYA BANSIWAL</h2>
+            <div class="contact">
+                <span>India</span>
+                <span>bansiwalbhavya9990@gmail.com</span>
+                <a href="https://www.linkedin.com/in/bhavya-bansiwal-94ab63252?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/Bhavyabansiwal" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="summary">
+                <strong>AI/ML Engineer</strong> with hands-on experience in deep learning, biomedical signal processing, and end-to-end machine learning model development. Designed subject-independent EEG-based emotion recognition systems using hybrid CNN–BiLSTM architectures with attention mechanisms, resulting in a research paper accepted by <strong>Biomedical Signal Processing and Control (BSPC)</strong>, Elsevier Q1, IF 5. Achieved <strong>92% classification accuracy</strong> on the GAMEMO dataset. Skilled in Python, TensorFlow, Keras, Scikit-learn, signal processing, and full-stack web development using Angular.
+            </div>
+
+            <h3>TECHNICAL SKILLS</h3>
+            <ul>
+                <li><b>Languages:</b> Python, JavaScript, SQL, C++, HTML5, CSS3, Java (Basic)</li>
+                <li><b>ML &amp; DL:</b> TensorFlow, Keras, Scikit-learn, CNN, Bi-LSTM, Attention, KerasTuner</li>
+                <li><b>Data &amp; Signal Processing:</b> NumPy, Pandas, Matplotlib, EEG/EDA Processing, Feature Extraction, StandardScaler</li>
+                <li><b>Web:</b> Angular, HTML, CSS, JavaScript, Bootstrap, Responsive Design</li>
+                <li><b>Tools:</b> Git, GitHub, Jupyter, VS Code, MATLAB, Postman, Figma, Canva</li>
+            </ul>
+
+            <h3>EDUCATION</h3>
+            <p style="font-size:12.5px;"><b>Banasthali Vidyapith, Rajasthan, India</b><br />
+            B.Tech, Computer Science &amp; Engineering · CGPA 6.65/10 · Graduated 2026<br />
+            Coursework: Machine Learning, DSA, DBMS, Software Engineering, Web Development, AI</p>
+
+            <h3>RESEARCH PUBLICATION</h3>
+            <p style="font-size:12.5px;"><b>EEG-Based Emotion Recognition using Hybrid Deep Learning Architectures</b><br />
+            Published — Biomedical Signal Processing and Control (BSPC), Elsevier Q1, Impact Factor 5</p>
+            <ul>
+                <li>Designed a subject-independent emotion recognition framework using EEG signals</li>
+                <li>Built a hybrid CNN + Bi-LSTM + Attention architecture; tuned via KerasTuner</li>
+                <li>Achieved <strong>92% classification accuracy</strong> on the GAMEMO dataset</li>
+            </ul>
+
+            <h3>EXPERIENCE</h3>
+            <p style="font-size:12.5px;"><b>Centre for Railway Information Systems (CRIS)</b> — Software Developer Intern<br />June 2025 – November 2025</p>
+            <ul>
+                <li>Modernized modules within the Freight Business Development (FBD) Portal</li>
+                <li>Redeveloped the Gati Shakti Cargo Terminal web app (HTML, CSS, JS, Bootstrap)</li>
+                <li>Contributed to an AI-powered support chatbot using Rasa and LLaMA</li>
+                <li>Built responsive UI across desktop and mobile; collaborated with senior developers</li>
+            </ul>
+
+            <h3>PROJECTS</h3>
+            <ul>
+                <li><b>EEG Emotion Recognition</b> — Python, TensorFlow, Keras, CNN, Bi-LSTM, Attention (<strong>92% accuracy</strong>, published)</li>
+                <li><b>Freight Business Development Portal Modernization</b> — HTML, CSS, JS, Bootstrap</li>
+                <li><b>Personal Digital Design Portfolio</b> — Angular, responsive components — <a href="https://bhavya-portfolio-f8b561.netlify.app/" target="_blank" rel="noopener">view site</a></li>
+            </ul>
+
+            <h3>CERTIFICATIONS &amp; INTERESTS</h3>
+            <p style="font-size:12.5px;">Certification Portfolio: <a href="https://bhavyabansiwal.github.io/certificationsite/" target="_blank" rel="noopener">bhavyabansiwal.github.io/certificationsite</a><br />
+            Interests: Machine Learning, Deep Learning, Biomedical AI, Computer Vision, Research Engineering, Software Engineering</p>
+        </div>
+    </template>
+
+    <template id="tpl-about">
+        <div class="about-content">
+            <div class="big-icon">🖥</div>
+            <div class="ver">BHAVYA-OS</div>
+            <div style="font-size:13px;font-weight:normal;">Career Edition — build 2026.07</div>
+            <div class="copy">© 2026 Bansiwal Systems. All rights reserved.</div>
+            <div class="sys">
+                <div><b>System:</b> BHAVYA-OS 2026.07 (x64)</div>
+                <div><b>User:</b> bhavya_bansiwal</div>
+                <div><b>Memory:</b> 16 GB DDR4</div>
+                <div><b>Processor:</b> Intel® Core™ i7</div>
+                <div style="margin-top:4px;border-top:1px solid #ccc;padding-top:4px;">
+                    <b>Built with:</b> HTML5, CSS3, JavaScript<br />
+                    <b>Inspired by:</b> Windows 95 · <b>For:</b> You
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        (function() {
+            'use strict';
+
+            /* ============================================================
+               CONSTANTS
+               ============================================================ */
+            const CONFIG = {
+                TASKBAR_HEIGHT: 34,
+                WINDOW_OFFSET_STEP: 28,
+                MAX_WINDOW_OFFSET: 180,
+                CLOCK_UPDATE_INTERVAL: 10000,
+                SHUTDOWN_DELAY: 1600,
+                LOGIN_LOADING_DURATION: 1800,
+                TYPEWRITER_CHAR_DELAY: 8,
+                TYPEWRITER_LINE_DELAY: 40,
+            };
+
+            /* ============================================================
+               DOM REFS
+               ============================================================ */
+            const loginScreen = document.getElementById('loginScreen');
+            const desktop = document.getElementById('desktop');
+            const loadingBar = document.getElementById('loadingBar');
+            const loadingFill = document.getElementById('loadingBarFill');
+            const loadingLabel = document.getElementById('loadingLabel');
+            const pwField = document.getElementById('pwField');
+            const btnLogin = document.getElementById('btnLogin');
+            const btnCancel = document.getElementById('btnCancel');
+            const clockEl = document.getElementById('clock');
+            const startBtn = document.getElementById('startBtn');
+            const startMenu = document.getElementById('startMenu');
+            const taskbarItems = document.getElementById('taskbarItems');
+            const iconGrid = document.getElementById('iconGrid');
+            const shutdownScreen = document.getElementById('shutdownScreen');
+            const shutdownMsg = document.getElementById('shutdownMsg');
+            const btnRestart = document.getElementById('btnRestart');
+            const desktopContext = document.getElementById('desktopContext');
+            const resumeClassic = document.getElementById('resumeClassic');
+            const closeClassicBtn = document.getElementById('closeClassicResume');
+
+            /* ============================================================
+               STATE
+               ============================================================ */
+            const openWindows = {}; // id -> { el, z, maximized, prevRect }
+            let zTop = 10;
+            let winOffset = 0;
+            let isShuttingDown = false;
+
+            /* ============================================================
+               WINDOW INFO
+               ============================================================ */
+            const winInfo = {
+                journey: { title: 'My_Journey.exe', glyph: '💻', w: 520, h: 420 },
+                projects: { title: 'Projects', glyph: '📁', w: 420, h: 320 },
+                skills: { title: 'Skills.sys — Properties', glyph: '⚙️', w: 460, h: 440 },
+                achievements: { title: 'Achievements.log — Notepad', glyph: '📝', w: 440, h: 300 },
+                contact: { title: 'Contact.exe — New Message', glyph: '✉️', w: 440, h: 300 },
+                resume: { title: 'Resume.pdf — BHAVYA-OS Viewer', glyph: '📄', w: 520, h: 500 },
+                bin: { title: 'Recycle Bin', glyph: '🗑️', w: 420, h: 280 },
+                about: { title: 'About BHAVYA-OS', glyph: 'ℹ️', w: 340, h: 380 },
+                proj_eeg: { title: 'EEG_Emotion_Recognition.proj', glyph: '🧠', w: 440, h: 360 },
+                proj_freight: { title: 'Freight_Portal.proj', glyph: '🚆', w: 440, h: 320 },
+                proj_chatbot: { title: 'AI_Chatbot.proj', glyph: '🤖', w: 440, h: 300 },
+                proj_portfolio: { title: 'Personal_Portfolio.proj', glyph: '🎨', w: 440, h: 300 },
+                bin_template: { title: 'Boring_Resume_Template.doc', glyph: '📄', w: 420, h: 340 },
+                bin_failed: { title: 'Failed_Projects_I_Learned_From.txt', glyph: '💥', w: 440, h: 320 },
+                bin_comicsans: { title: 'Portfolio_v1_2022.html', glyph: '🌐', w: 420, h: 280 },
+            };
+
+            function getWindowInfo(id) {
+                if (winInfo[id]) return winInfo[id];
+                if (id.startsWith('proj_')) {
+                    const key = id.replace('proj_', '');
+                    const titles = { eeg: 'EEG_Emotion_Recognition.proj', freight: 'Freight_Portal.proj',
+                        chatbot: 'AI_Chatbot.proj', portfolio: 'Personal_Portfolio.proj' };
+                    const glyphs = { eeg: '🧠', freight: '🚆', chatbot: '🤖', portfolio: '🎨' };
+                    return { title: titles[key] || key + '.proj', glyph: glyphs[key] || '📁', w: 440, h: 340 };
+                }
+                if (id.startsWith('bin_')) {
+                    const key = id.replace('bin_', '');
+                    const titles = { template: 'Boring_Resume_Template.doc', failed: 'Failed_Projects_I_Learned_From.txt',
+                        comicsans: 'Portfolio_v1_2022.html' };
+                    const glyphs = { template: '📄', failed: '💥', comicsans: '🌐' };
+                    return { title: titles[key] || key + '.bin', glyph: glyphs[key] || '🗑️', w: 420, h: 320 };
+                }
+                return { title: id, glyph: '🗔', w: 400, h: 300 };
+            }
+
+            /* ============================================================
+               CLOCK
+               ============================================================ */
+            function tickClock() {
+                const d = new Date();
+                let h = d.getHours();
+                const m = d.getMinutes();
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12;
+                if (h === 0) h = 12;
+                clockEl.textContent = h + ':' + String(m).padStart(2, '0') + ' ' + ampm;
+            }
+            tickClock();
+            setInterval(tickClock, CONFIG.CLOCK_UPDATE_INTERVAL);
+
+            /* ============================================================
+               LOGIN
+               ============================================================ */
+            function doLogin() {
+                if (isShuttingDown) return;
+                loadingBar.style.display = 'block';
+                loadingLabel.style.display = 'block';
+                let progress = 0;
+                const startTime = performance.now();
+                const duration = CONFIG.LOGIN_LOADING_DURATION;
+
+                function animateLoading(now) {
+                    const elapsed = now - startTime;
+                    const raw = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - raw, 1.5);
+                    progress = Math.min(eased * 100, 100);
+                    loadingFill.style.width = progress + '%';
+                    loadingFill.parentElement.setAttribute('aria-valuenow', Math.round(progress));
+                    if (raw < 1) {
+                        requestAnimationFrame(animateLoading);
+                    } else {
+                        loadingFill.style.width = '100%';
+                        setTimeout(function() {
+                            loginScreen.classList.add('hidden');
+                            desktop.classList.add('active');
+                            const firstIcon = document.querySelector('.icon');
+                            if (firstIcon) firstIcon.focus();
+                        }, 300);
+                    }
+                }
+                requestAnimationFrame(animateLoading);
+            }
+
+            btnLogin.addEventListener('click', doLogin);
+            pwField.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') doLogin();
+            });
+            btnCancel.addEventListener('click', function() {
+                pwField.value = '';
+                pwField.focus();
+            });
+
+            /* ============================================================
+               DESKTOP ICONS
+               ============================================================ */
+            const desktopIcons = [
+                { id: 'journey', glyph: '💻', label: 'My_Journey.exe' },
+                { id: 'projects', glyph: '📁', label: 'Projects' },
+                { id: 'skills', glyph: '⚙️', label: 'Skills.sys' },
+                { id: 'achievements', glyph: '📝', label: 'Achievements.log' },
+                { id: 'contact', glyph: '✉️', label: 'Contact.exe' },
+                { id: 'resume', glyph: '📄', label: 'Resume.pdf' },
+                { id: 'bin', glyph: '🗑️', label: 'Recycle Bin' },
+            ];
+
+            desktopIcons.forEach(function(ic) {
+                const el = document.createElement('div');
+                el.className = 'icon';
+                el.dataset.id = ic.id;
+                el.setAttribute('role', 'gridcell');
+                el.setAttribute('tabindex', '0');
+                el.setAttribute('aria-label', ic.label);
+                el.innerHTML = '<div class="glyph" aria-hidden="true">' + ic.glyph + '</div><div class="lbl">' + ic
+                    .label + '</div>';
+                el.addEventListener('click', function(e) {
+                    document.querySelectorAll('.icon').forEach(function(i) { i.classList.remove('selected'); });
+                    el.classList.add('selected');
+                });
+                el.addEventListener('dblclick', function() { openWindow(ic.id); });
+                el.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openWindow(ic.id);
+                    }
+                });
+                let touchTimer;
+                el.addEventListener('touchend', function(e) {
+                    if (e.changedTouches) {
+                        if (touchTimer) {
+                            clearTimeout(touchTimer);
+                            touchTimer = null;
+                            openWindow(ic.id);
+                        } else {
+                            touchTimer = setTimeout(function() {
+                                touchTimer = null;
+                                document.querySelectorAll('.icon').forEach(function(i) { i
+                                        .classList.remove('selected'); });
+                                el.classList.add('selected');
+                            }, 300);
+                        }
+                    }
+                });
+                iconGrid.appendChild(el);
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.icon')) {
+                    document.querySelectorAll('.icon').forEach(function(i) { i.classList.remove('selected'); });
+                }
+            });
+
+            /* ============================================================
+               WINDOW MANAGEMENT
+               ============================================================ */
+            function bringToFront(id) {
+                const w = openWindows[id];
+                if (!w) return;
+                Object.keys(openWindows).forEach(function(key) {
+                    openWindows[key].el.classList.add('inactive');
+                });
+                zTop++;
+                w.el.style.zIndex = zTop;
+                w.el.classList.remove('inactive');
+                document.querySelectorAll('.taskitem').forEach(function(t) {
+                    t.classList.toggle('active', t.dataset.id === id);
+                });
+            }
+
+            function makeDraggable(win, handle) {
+                let dragging = false;
+                let sx = 0,
+                    sy = 0,
+                    ox = 0,
+                    oy = 0;
+                handle.addEventListener('pointerdown', function(e) {
+                    if (e.target.closest('button')) return;
+                    dragging = true;
+                    sx = e.clientX;
+                    sy = e.clientY;
+                    const r = win.getBoundingClientRect();
+                    ox = r.left;
+                    oy = r.top;
+                    handle.setPointerCapture(e.pointerId);
+                    bringToFront(win.dataset.id);
+                    e.preventDefault();
+                });
+                handle.addEventListener('pointermove', function(e) {
+                    if (!dragging) return;
+                    const nx = ox + (e.clientX - sx);
+                    const ny = oy + (e.clientY - sy);
+                    win.style.left = Math.max(0, nx) + 'px';
+                    win.style.top = Math.max(0, ny) + 'px';
+                    e.preventDefault();
+                });
+                handle.addEventListener('pointerup', function(e) { dragging = false; });
+                handle.addEventListener('pointercancel', function() { dragging = false; });
+            }
+
+            function makeResizable(win) {
+                const handle = win.querySelector('.win-resize');
+                if (!handle) return;
+                let resizing = false;
+                let sx = 0,
+                    sy = 0,
+                    ow = 0,
+                    oh = 0;
+                handle.addEventListener('pointerdown', function(e) {
+                    resizing = true;
+                    sx = e.clientX;
+                    sy = e.clientY;
+                    const r = win.getBoundingClientRect();
+                    ow = r.width;
+                    oh = r.height;
+                    handle.setPointerCapture(e.pointerId);
+                    e.preventDefault();
+                });
+                handle.addEventListener('pointermove', function(e) {
+                    if (!resizing) return;
+                    const dw = e.clientX - sx;
+                    const dh = e.clientY - sy;
+                    const newW = Math.max(260, ow + dw);
+                    const newH = Math.max(200, oh + dh);
+                    win.style.width = newW + 'px';
+                    win.style.height = newH + 'px';
+                    e.preventDefault();
+                });
+                handle.addEventListener('pointerup', function() { resizing = false; });
+                handle.addEventListener('pointercancel', function() { resizing = false; });
+            }
+
+            function buildBodyContent(id) {
+                if (id.startsWith('proj_')) return buildProjectContent(id.replace('proj_', ''));
+                if (id.startsWith('bin_')) return buildBinContent(id.replace('bin_', ''));
+                const tpl = document.getElementById('tpl-' + id);
+                if (!tpl) {
+                    const div = document.createElement('div');
+                    div.textContent = 'Content not found: ' + id;
+                    return div;
+                }
+                return tpl.content.cloneNode(true);
+            }
+
+            function openWindow(id, opts) {
+                if (isShuttingDown) return;
+                opts = opts || {};
+                if (openWindows[id]) {
+                    const w = openWindows[id];
+                    w.el.classList.remove('hidden');
+                    bringToFront(id);
+                    if (w.maximized) {
+                        const el = w.el;
+                        el.style.left = '0px';
+                        el.style.top = '0px';
+                        el.style.width = '100vw';
+                        el.style.height = 'calc(100vh - ' + CONFIG.TASKBAR_HEIGHT + 'px)';
+                    }
+                    return;
+                }
+                const info = getWindowInfo(id);
+                const win = document.createElement('div');
+                win.className = 'win';
+                win.dataset.id = id;
+                winOffset = (winOffset + CONFIG.WINDOW_OFFSET_STEP) % CONFIG.MAX_WINDOW_OFFSET;
+                win.style.left = (60 + winOffset) + 'px';
+                win.style.top = (50 + winOffset * 0.6) + 'px';
+                win.style.width = info.w + 'px';
+                win.style.height = info.h + 'px';
+
+                win.innerHTML = `
+                    <div class="win-titlebar">
+                        <div class="win-title"><span aria-hidden="true">${info.glyph}</span> <span>${info.title}</span></div>
+                        <div class="win-controls">
+                            <button class="wc-min" aria-label="Minimize">_</button>
+                            <button class="wc-max" aria-label="Maximize">□</button>
+                            <button class="wc-close" aria-label="Close">✕</button>
+                        </div>
+                    </div>
+                    <div class="win-body"></div>
+                    <div class="win-resize" aria-label="Resize window"></div>
+                `;
+                win.querySelector('.win-body').appendChild(buildBodyContent(id));
+                document.getElementById('desktop').appendChild(win);
+
+                makeDraggable(win, win.querySelector('.win-titlebar'));
+                makeResizable(win);
+
+                win.querySelector('.wc-close').addEventListener('click', function() { closeWindow(id); });
+                win.querySelector('.wc-min').addEventListener('click', function() { minimizeWindow(id); });
+                win.querySelector('.wc-max').addEventListener('click', function() { toggleMaximize(id); });
+                win.addEventListener('pointerdown', function() { bringToFront(id); });
+
+                openWindows[id] = { el: win, z: zTop, maximized: false, prevRect: null };
+                addTaskbarItem(id, info);
+                bringToFront(id);
+                wireSpecialButtons(id, win);
+
+                if (id === 'journey') {
+                    const term = win.querySelector('#journeyTerm');
+                    if (term) {
+                        const observer = new IntersectionObserver(function(entries) {
+                            if (entries[0].isIntersecting) {
+                                typeJourney(term);
+                                observer.disconnect();
+                            }
+                        }, { threshold: 0.1 });
+                        observer.observe(term);
+                        setTimeout(function() {
+                            if (!term.dataset.typed) {
+                                observer.disconnect();
+                                typeJourney(term);
+                            }
+                        }, 3000);
+                    }
+                }
+            }
+
+            function wireSpecialButtons(id, win) {
+                if (id === 'projects') {
+                    win.querySelectorAll('[data-project]').forEach(function(el) {
+                        el.addEventListener('click', function() { openWindow('proj_' + el.dataset.project); });
+                        el.addEventListener('keydown', function(e) {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                openWindow('proj_' + el.dataset.project);
+                            }
+                        });
+                    });
+                }
+                if (id === 'bin') {
+                    win.querySelectorAll('[data-bin]').forEach(function(el) {
+                        el.addEventListener('click', function() { openWindow('bin_' + el.dataset.bin); });
+                        el.addEventListener('keydown', function(e) {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                openWindow('bin_' + el.dataset.bin);
+                            }
+                        });
+                    });
+                }
+                if (id === 'resume') {
+                    const printBtn = win.querySelector('#btnPrintResume');
+                    if (printBtn) printBtn.addEventListener('click', function() { window.print(); });
+                    const classicBtn = win.querySelector('#btnClassicResume');
+                    if (classicBtn) classicBtn.addEventListener('click', function() { openClassicResume(); });
+                }
+            }
+
+            function closeWindow(id) {
+                if (!openWindows[id]) return;
+                openWindows[id].el.remove();
+                delete openWindows[id];
+                removeTaskbarItem(id);
+                const firstIcon = document.querySelector('.icon');
+                if (firstIcon) firstIcon.focus();
+            }
+
+            function minimizeWindow(id) {
+                const w = openWindows[id];
+                if (!w) return;
+                if (w.maximized) {
+                    const el = w.el;
+                    const prev = w.prevRect;
+                    if (prev) {
+                        el.style.left = prev.left;
+                        el.style.top = prev.top;
+                        el.style.width = prev.width;
+                        el.style.height = prev.height;
+                        w.maximized = false;
+                    }
+                }
+                w.el.classList.add('hidden');
+                document.querySelectorAll('.taskitem').forEach(function(t) {
+                    t.classList.toggle('active', t.dataset.id === id && !openWindows[id]?.el.classList.contains(
+                    'hidden'));
+                });
+            }
+
+            function toggleMaximize(id) {
+                const w = openWindows[id];
+                if (!w) return;
+                const el = w.el;
+                if (!w.maximized) {
+                    w.prevRect = { left: el.style.left, top: el.style.top, width: el.style.width, height: el.style
+                            .height };
+                    el.style.left = '0px';
+                    el.style.top = '0px';
+                    el.style.width = '100vw';
+                    el.style.height = 'calc(100vh - ' + CONFIG.TASKBAR_HEIGHT + 'px)';
+                    w.maximized = true;
+                } else {
+                    if (w.prevRect) {
+                        Object.assign(el.style, w.prevRect);
+                    } else {
+                        el.style.left = '60px';
+                        el.style.top = '50px';
+                        el.style.width = '400px';
+                        el.style.height = '300px';
+                    }
+                    w.maximized = false;
+                }
+            }
+
+            /* ============================================================
+               TASKBAR
+               ============================================================ */
+            function addTaskbarItem(id, info) {
+                const item = document.createElement('div');
+                item.className = 'raised taskitem';
+                item.dataset.id = id;
+                item.setAttribute('role', 'tab');
+                item.setAttribute('aria-label', info.title);
+                item.innerHTML = '<span aria-hidden="true">' + info.glyph + '</span> <span>' + info.title + '</span>';
+                item.addEventListener('click', function() {
+                    const w = openWindows[id];
+                    if (!w) return;
+                    if (w.el.classList.contains('hidden')) {
+                        w.el.classList.remove('hidden');
+                        bringToFront(id);
+                        if (w.maximized) {
+                            const el = w.el;
+                            el.style.left = '0px';
+                            el.style.top = '0px';
+                            el.style.width = '100vw';
+                            el.style.height = 'calc(100vh - ' + CONFIG.TASKBAR_HEIGHT + 'px)';
+                        }
+                    } else if (w.el.style.zIndex == zTop) {
+                        minimizeWindow(id);
+                    } else {
+                        bringToFront(id);
+                    }
+                });
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        item.click();
+                    }
+                });
+                taskbarItems.appendChild(item);
+            }
+
+            function removeTaskbarItem(id) {
+                const el = taskbarItems.querySelector('.taskitem[data-id="' + id + '"]');
+                if (el) el.remove();
+            }
+
+            /* ============================================================
+               START MENU
+               ============================================================ */
+            function toggleStartMenu(open) {
+                const isOpen = startMenu.classList.contains('open');
+                if (open === undefined) {
+                    startMenu.classList.toggle('open');
+                } else if (open) {
+                    startMenu.classList.add('open');
+                } else {
+                    startMenu.classList.remove('open');
+                }
+                startBtn.setAttribute('aria-expanded', startMenu.classList.contains('open') ? 'true' : 'false');
+            }
+
+            startBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleStartMenu();
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#startMenu') && !e.target.closest('#startBtn')) {
+                    toggleStartMenu(false);
+                }
+            });
+
+            startMenu.querySelectorAll('.sm-item[data-open]').forEach(function(el) {
+                el.addEventListener('click', function() {
+                    const id = el.dataset.open;
+                    toggleStartMenu(false);
+                    setTimeout(function() { openWindow(id); }, 50);
+                });
+                el.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        el.click();
+                    }
+                });
+            });
+
+            document.getElementById('shutDownItem').addEventListener('click', function() {
+                toggleStartMenu(false);
+                doShutdown();
+            });
+            document.getElementById('shutDownItem').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    document.getElementById('shutDownItem').click();
+                }
+            });
+
+            /* ============================================================
+               QUICK LAUNCH
+               ============================================================ */
+            document.getElementById('quickResume').addEventListener('click', function() { openWindow('resume'); });
+            document.getElementById('quickJourney').addEventListener('click', function() { openWindow('journey'); });
+            document.getElementById('quickAbout').addEventListener('click', function() { openWindow('about'); });
+
+            /* ============================================================
+               SHUTDOWN
+               ============================================================ */
+            function doShutdown() {
+                if (isShuttingDown) return;
+                isShuttingDown = true;
+                shutdownScreen.classList.add('active');
+                shutdownMsg.textContent = 'Please wait while BHAVYA-OS shuts down...';
+                btnRestart.classList.remove('visible');
+                Object.keys(openWindows).forEach(function(id) { closeWindow(id); });
+                setTimeout(function() {
+                    shutdownMsg.innerHTML = "It's now safe to close this tab.<br /><br />Or:";
+                    btnRestart.classList.add('visible');
+                }, CONFIG.SHUTDOWN_DELAY);
+            }
+
+            btnRestart.addEventListener('click', function() { location.reload(); });
+
+            /* ============================================================
+               CLASSIC RESUME VIEW
+               ============================================================ */
+            function openClassicResume() {
+                resumeClassic.classList.add('open');
+                // Focus the close button for accessibility
+                closeClassicBtn.focus();
+            }
+
+            closeClassicBtn.addEventListener('click', function() {
+                resumeClassic.classList.remove('open');
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && resumeClassic.classList.contains('open')) {
+                    resumeClassic.classList.remove('open');
+                }
+            });
+
+            /* ============================================================
+               DESKTOP CONTEXT MENU
+               ============================================================ */
+            desktop.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                if (e.target.closest('.win') || e.target.closest('#taskbar') || e.target.closest('#startMenu') ||
+                    e.target.closest('#resumeClassic')) return;
+                desktopContext.style.left = Math.min(e.clientX, window.innerWidth - 180) + 'px';
+                desktopContext.style.top = Math.min(e.clientY, window.innerHeight - 120) + 'px';
+                desktopContext.classList.add('open');
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#desktopContext')) {
+                    desktopContext.classList.remove('open');
+                }
+            });
+
+            desktopContext.querySelectorAll('.ctx-item').forEach(function(el) {
+                el.addEventListener('click', function() {
+                    const action = el.dataset.action;
+                    desktopContext.classList.remove('open');
+                    if (action === 'arrange') {
+                        // Visual refresh — icons are already in a grid
+                    } else if (action === 'refresh') {
+                        location.reload();
+                    } else if (action === 'classic') {
+                        openClassicResume();
+                    } else if (action === 'about') {
+                        openWindow('about');
+                    }
+                });
+                el.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        el.click();
+                    }
+                });
+            });
+
+            /* ============================================================
+               PROJECT CONTENT
+               ============================================================ */
+            function buildProjectContent(key) {
+                const data = {
+                    eeg: {
+                        icon: '🧠',
+                        desc: 'A subject-independent emotion recognition framework built on EEG signals — meaning it works on brains it has never seen before, not just the ones it trained on.',
+                        bullets: [
+                            'Hybrid CNN + Bi-LSTM + Attention Mechanism architecture',
+                            'Advanced preprocessing & feature extraction for EEG signal analysis',
+                            'Hyperparameter tuning via KerasTuner for better generalization',
+                            '<strong>92% classification accuracy</strong> on the GAMEMO dataset',
+                            'Published in Biomedical Signal Processing and Control (BSPC), Elsevier Q1, IF 5'
+                        ],
+                        tags: ['Python', 'TensorFlow', 'Keras', 'CNN', 'Bi-LSTM', 'Attention', 'EEG'],
+                        link: null
+                    },
+                    freight: {
+                        icon: '🚆',
+                        desc: 'Modernization of the Freight Business Development (FBD) Portal during a Software Developer internship at CRIS, including a full redevelopment of the Gati Shakti Cargo Terminal web app.',
+                        bullets: [
+                            'Redeveloped using HTML, CSS, JavaScript, and Bootstrap',
+                            'Built responsive UI for usability across desktop and mobile',
+                            'Improved freight connectivity workflows for end users'
+                        ],
+                        tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+                        link: null
+                    },
+                    chatbot: {
+                        icon: '🤖',
+                        desc: 'An AI-powered customer support chatbot built to automate freight service queries.',
+                        bullets: [
+                            'Built using Rasa and LLaMA',
+                            'Aimed at reducing manual load on customer support for freight services',
+                            'Delivered as part of the CRIS internship, alongside senior developers'
+                        ],
+                        tags: ['Rasa', 'LLaMA', 'NLP'],
+                        link: null
+                    },
+                    portfolio: {
+                        icon: '🎨',
+                        desc: 'A responsive personal portfolio site showcasing design and web development work — built with reusable, modern components.',
+                        bullets: [
+                            'Built in Angular with reusable components',
+                            'Responsive layouts across multiple screen sizes',
+                            'Focused on UI/UX principles and performance'
+                        ],
+                        tags: ['Angular', 'HTML', 'CSS', 'JavaScript'],
+                        link: 'https://bhavya-portfolio-f8b561.netlify.app/'
+                    }
+                };
+                const d = data[key];
+                if (!d) {
+                    const div = document.createElement('div');
+                    div.textContent = 'Project not found: ' + key;
+                    return div;
+                }
+                const wrap = document.createElement('div');
+                wrap.innerHTML = `
+                    <div style="font-size:30px;" aria-hidden="true">${d.icon}</div>
+                    <p>${d.desc}</p>
+                    <ul style="margin:6px 0 10px 20px;padding:0;">${d.bullets.map(function(b){ return '<li style="margin-bottom:4px;">'+b+'</li>'; }).join('')}</ul>
+                    <div>${d.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join('')}</div>
+                    ${d.link ? '<div style="margin-top:12px;"><a href="'+d.link+'" target="_blank" rel="noopener">🔗 Open live site</a></div>' : ''}
+                `;
+                return wrap;
+            }
+
+            /* ============================================================
+               RECYCLE BIN CONTENT
+               ============================================================ */
+            function buildBinContent(key) {
+                const wrap = document.createElement('div');
+                if (key === 'template') {
+                    wrap.innerHTML = `
+                        <div style="font-size:12px;color:#666;margin-bottom:8px;">🗑 Deleted — replaced with actual projects and real numbers.</div>
+                        <p class="strike">Highly motivated self-starter with excellent communication skills.</p>
+                        <p class="strike">Proven track record of leveraging synergies to drive results.</p>
+                        <p class="strike">Team player who thinks outside the box in a fast-paced environment.</p>
+                        <p style="margin-top:12px;">What replaced it: a <strong>92%</strong>-accuracy EEG model, a published paper, and a shipped freight portal. Numbers instead of adjectives.</p>
+                    `;
+                } else if (key === 'failed') {
+                    wrap.innerHTML = `
+                        <div style="font-size:12px;color:#666;margin-bottom:8px;">🗑 Deleted from the resume — kept here because it's the whole reason the final version works.</div>
+                        <p>Early versions of the EEG emotion model were trained and tested on the <i>same</i> subjects. Accuracy looked great — and meant almost nothing, because the model just memorized individual brains instead of learning general emotional patterns.</p>
+                        <p>That failure is what forced a full redesign into a <b>subject-independent</b> framework — the version that actually generalizes, hit <strong>92%</strong> on unseen subjects, and got published.</p>
+                    `;
+                } else if (key === 'comicsans') {
+                    wrap.innerHTML = `
+                        <div style="font-size:12px;color:#666;margin-bottom:8px;">🗑 Deleted — first portfolio attempt, several fonts ago.</div>
+                        <p>v1 of the portfolio had a rainbow gradient header, a comic-style font, and an autoplaying background song. It got the job done, but "the job" was mostly embarrassing friends.</p>
+                        <p>The current version — Angular, responsive, no autoplay audio — lives at
+                        <a href="https://bhavya-portfolio-f8b561.netlify.app/" target="_blank" rel="noopener">bhavya-portfolio-f8b561.netlify.app</a>.</p>
+                    `;
+                } else {
+                    wrap.textContent = 'Bin item: ' + key;
+                }
+                return wrap;
+            }
+
+            /* ============================================================
+               JOURNEY TERMINAL TYPEWRITER
+               ============================================================ */
+            const journeyLines = [
+                'BHAVYA-OS [Version 26.06.2026]',
+                '(c) Bansiwal Systems. All rights reserved.',
+                '',
+                'C:\\Users\\Bhavya> run journey.exe',
+                '',
+                '>> booting career_timeline.dll ...',
+                '>> loading education_module... OK',
+                '[2022] Enrolled at Banasthali Vidyapith - B.Tech, Computer Science & Engineering',
+                '[2026] Graduated. CGPA: 6.65/10.',
+                '        Coursework: ML, DSA, DBMS, Software Engg, Web Dev, AI',
+                '',
+                '>> loading research_module... OK',
+                '[Research] Designed subject-independent EEG emotion recognition system',
+                '[Research] Hybrid CNN + Bi-LSTM + Attention architecture, tuned via KerasTuner',
+                '[Research] Result: <strong>92%</strong> accuracy on the GAMEMO dataset',
+                '[Research] STATUS: Published -- Biomedical Signal Processing and Control (BSPC),',
+                '           Elsevier Q1, Impact Factor 5',
+                '',
+                '>> loading experience_module... OK',
+                '[Jun 2025 - Nov 2025] Software Developer Intern @ Centre for Railway',
+                '                      Information Systems (CRIS)',
+                '   - Modernized Freight Business Development (FBD) Portal',
+                '   - Redeveloped Gati Shakti Cargo Terminal (HTML/CSS/JS/Bootstrap)',
+                '   - Contributed to AI chatbot (Rasa + LLaMA) for freight automation',
+                '',
+                '>> loading skillset.dll... OK',
+                '   Languages : Python, JavaScript, SQL, C++, HTML5, CSS3, Java(basic)',
+                '   ML/DL     : TensorFlow, Keras, Scikit-learn, CNN, Bi-LSTM, Attention',
+                '   Data      : NumPy, Pandas, Matplotlib, EEG/EDA Signal Processing',
+                '   Web       : Angular, Bootstrap, Responsive Design',
+                '',
+                '>> compiling status...',
+                'STATUS: READY_TO_HIRE = true',
+                '',
+                'C:\\Users\\Bhavya>'
+            ];
+
+            function typeJourney(container) {
+                if (!container || container.dataset.typed === '1') return;
+                container.dataset.typed = '1';
+                let li = 0;
+
+                function typeLine() {
+                    if (li >= journeyLines.length) {
+                        container.innerHTML += '<span class="cursor-blink">█</span>';
+                        container.scrollTop = container.scrollHeight;
+                        return;
+                    }
+                    const line = journeyLines[li];
+                    let ci = 0;
+                    const lineEl = document.createElement('div');
+                    container.appendChild(lineEl);
+
+                    function typeChar() {
+                        if (ci <= line.length) {
+                            // Handle HTML tags for bold formatting
+                            const displayLine = line.slice(0, ci);
+                            lineEl.innerHTML = displayLine;
+                            ci++;
+                            container.scrollTop = container.scrollHeight;
+                            setTimeout(typeChar, line.length ? CONFIG.TYPEWRITER_CHAR_DELAY : 2);
+                        } else {
+                            li++;
+                            setTimeout(typeLine, line.length ? CONFIG.TYPEWRITER_LINE_DELAY : 20);
+                        }
+                    }
+                    typeChar();
+                }
+                typeLine();
+            }
+
+            /* ============================================================
+               KEYBOARD SHORTCUTS
+               ============================================================ */
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && e.ctrlKey && e.shiftKey) {
+                    e.preventDefault();
+                    openWindow('about');
+                }
+                if (e.key === 'F4' && e.altKey) {
+                    e.preventDefault();
+                    let topId = null;
+                    let topZ = -1;
+                    Object.keys(openWindows).forEach(function(id) {
+                        const w = openWindows[id];
+                        if (!w.el.classList.contains('hidden') && w.z > topZ) {
+                            topZ = w.z;
+                            topId = id;
+                        }
+                    });
+                    if (topId) closeWindow(topId);
+                }
+                if (e.key === 'Meta' || e.key === 'OS') {
+                    e.preventDefault();
+                    toggleStartMenu();
+                }
+                // Ctrl+P from anywhere: print resume if open
+                if (e.key === 'p' && (e.ctrlKey || e.metaKey)) {
+                    const resumeWin = openWindows['resume'];
+                    if (resumeWin && !resumeWin.el.classList.contains('hidden')) {
+                        e.preventDefault();
+                        window.print();
+                    }
+                }
+            });
+
+            document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+
+            /* ============================================================
+               INIT
+               ============================================================ */
+            console.log('🖥 BHAVYA-OS loaded. Welcome!');
+            console.log('📄 Try opening Resume.pdf or My_Journey.exe from the desktop.');
+            console.log('💡 Right-click the desktop for more options.');
+            console.log('⌨️  Ctrl+Shift+Esc → About | Alt+F4 → close window | Ctrl+P → print resume');
+
+            setTimeout(function() {
+                const firstIcon = document.querySelector('.icon');
+                if (firstIcon) firstIcon.focus();
+            }, 2000);
+
+        })();
+    </script>
+
+</body>
+</html>
